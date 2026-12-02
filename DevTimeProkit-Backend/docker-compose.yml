@@ -1,0 +1,109 @@
+services:
+  app:
+    container_name: dev-time-api
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=development
+      - PORT=3000
+      - DATABASE_URL=postgres://devtime:devtime@db:5432/devtime
+      - REDIS_URL=redis://redis:6379
+      - JWT_SECRET=local-practice-jwt-secret
+      - ENABLE_CONCURRENT_LOGIN_PREVENTION=false
+      - AWS_REGION=ap-northeast-2
+      - AWS_S3_BUCKET=dev-time-bucket
+      - AWS_S3_ENDPOINT=http://localstack:4566
+      - AWS_S3_PUBLIC_ENDPOINT=http://localhost:4566
+      - AWS_ACCESS_KEY_ID=test
+      - AWS_SECRET_ACCESS_KEY=test
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      localstack:
+        condition: service_healthy
+    networks:
+      - dev-time-network
+    restart: unless-stopped
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "require('http').get('http://localhost:3000/health', (r) => {process.exit(r.statusCode === 200 ? 0 : 1)})",
+        ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
+
+  db:
+    container_name: dev-time-db
+    image: postgres:17
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_USER=devtime
+      - POSTGRES_PASSWORD=devtime
+      - POSTGRES_DB=devtime
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - dev-time-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U devtime -d devtime"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    container_name: dev-time-redis
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - dev-time-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  localstack:
+    container_name: dev-time-localstack
+    image: localstack/localstack:3
+    ports:
+      - "4566:4566"
+    environment:
+      - SERVICES=s3
+      - DEBUG=0
+    volumes:
+      - ./docker/localstack/init.sh:/etc/localstack/init/ready.d/init.sh
+      - localstack_data:/var/lib/localstack
+    networks:
+      - dev-time-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:4566/_localstack/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+
+networks:
+  dev-time-network:
+    driver: bridge
+
+volumes:
+  postgres_data:
+  redis_data:
+  localstack_data:
