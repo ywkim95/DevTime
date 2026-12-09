@@ -1,8 +1,14 @@
+/* reset */
 @import './reset.css';
 
+/* fonts */
+@import './fonts/fontface.css';
+
+/* design tokens */
 @import './tokens/icon.css';
 @import './tokens/color.css';
 @import './tokens/spacing.css';
 @import './tokens/typography.css';
 
+/* global */
 @import './global.css';
