@@ -38,9 +38,9 @@
 
   /* State */
   --color-state-disabled: var(--color-app-gray-400); /* #969DA8 */
-  --color-state-hover-b10: rgba(76, 121, 255, 0.1);
-  --color-state-active-b10: rgba(76, 121, 255, 0.1);
-  --color-state-focus: #4C79FF;
+  --color-state-hover-b10: rgb(0 0 0 / 10%);
+  --color-state-active-b10: rgb(0 0 0 / 10%);
+  --color-state-focus: #FF47FF;
 
   /* Etc (그 외) */
   --color-dim-1-b50: rgba(0, 0, 0, 0.5);
@@ -48,4 +48,18 @@
   --color-border-300: var(--color-app-gray-300); /* #CCD0D6 */
   --color-shadow-1: #000000;
   --color-shadow-2: #000000;
+}
+
+@utility overlay-hover {
+  background-image: linear-gradient(
+    var(--color-state-hover-b10),
+    var(--color-state-hover-b10)
+  );
+}
+
+@utility overlay-active {
+  background-image: linear-gradient(
+    var(--color-state-hover-b10),
+    var(--color-state-hover-b10)
+  );
 }
