@@ -1,6 +1,3 @@
-/* reset */
-@import './reset.css';
-
 /* fonts */
 @import './fonts/fontface.css';
 
@@ -10,7 +7,12 @@
 @import './tokens/spacing.css';
 @import './tokens/typography.css';
 
-/* global */
-@import './global.css';
-
+/* tailwindcss */
 @import "tailwindcss";
+@import './variable.css';
+
+/* global */
+@import './global.css' layer(base);
+
+/* reset */
+@import './reset.css' layer(base);

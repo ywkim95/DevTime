@@ -1,11 +1,11 @@
-:root {
+@theme static {
   /* Icon Size */
-  --icon-size-16: 1rem;
-  --icon-size-24: 1.5rem;
-  --icon-size-32: 2rem;
-  --icon-size-40: 2.5rem;
-  --icon-size-48: 3rem;
+  --spacing-icon-16: 1rem;
+  --spacing-icon-24: 1.5rem;
+  --spacing-icon-32: 2rem;
+  --spacing-icon-40: 2.5rem;
+  --spacing-icon-48: 3rem;
 
   /* Default */
-  --icon-size-default: var(--icon-size-24);
+  --spacing-icon-default: var(--spacing-icon-24);
 }

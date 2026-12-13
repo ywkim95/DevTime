@@ -1,19 +1,19 @@
-:root {
+@theme static {
   /* Component Spacing */
-  --spacing-2: 2px;
-  --spacing-4: 4px;
-  --spacing-8: 8px;
-  --spacing-12: 12px;
-  --spacing-16: 16px;
-  --spacing-20: 20px;
-  --spacing-24: 24px;
-  --spacing-32: 32px;
-  --spacing-36: 36px;
+  --spacing-app-2: 2px;
+  --spacing-app-4: 4px;
+  --spacing-app-8: 8px;
+  --spacing-app-12: 12px;
+  --spacing-app-16: 16px;
+  --spacing-app-20: 20px;
+  --spacing-app-24: 24px;
+  --spacing-app-32: 32px;
+  --spacing-app-36: 36px;
 
   /* Section Spacing */
-  --spacing-40: 40px;
-  --spacing-48: 48px;
-  --spacing-56: 56px;
-  --spacing-64: 64px;
-  --spacing-72: 72px;
+  --spacing-app-40: 40px;
+  --spacing-app-48: 48px;
+  --spacing-app-56: 56px;
+  --spacing-app-64: 64px;
+  --spacing-app-72: 72px;
 }

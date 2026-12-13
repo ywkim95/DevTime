@@ -1,25 +1,25 @@
-:root {
+@theme static {
   /* Font Size */
-  --font-size-heading: 1.5rem;       /* 24px */
-  --font-size-title: 1.25rem;        /* 20px */
-  --font-size-subtitle: 1.125rem;    /* 18px */
-  --font-size-body: 1rem;            /* 16px */
-  --font-size-body-small: 0.875rem;  /* 14px */
-  --font-size-caption: 0.75rem;      /* 12px */
-  --font-size-label: 0.625rem;       /* 10px */
+  --text-heading: 1.5rem;       /* 24px */
+  --text-title: 1.25rem;        /* 20px */
+  --text-subtitle: 1.125rem;    /* 18px */
+  --text-body: 1rem;            /* 16px */
+  --text-body-small: 0.875rem;  /* 14px */
+  --text-caption: 0.75rem;      /* 12px */
+  --text-label: 0.625rem;       /* 10px */
 
   /* Font Weight */
-  --font-weight-bold: 700;
-  --font-weight-semibold: 600;
-  --font-weight-medium: 500;
-  --font-weight-regular: 400;
+  --font-weight-app-bold: 700;
+  --font-weight-app-semibold: 600;
+  --font-weight-app-medium: 500;
+  --font-weight-app-regular: 400;
 
   /* Line Height */
-  --line-height-heading: 1.875rem;    /* 30px */
-  --line-height-title: 1.5rem;        /* 24px */
-  --line-height-subtitle: 1.375rem;   /* 22px */
-  --line-height-body: 1.25rem;        /* 20px */
-  --line-height-body-small: 1.125rem; /* 18px */
-  --line-height-caption: 1rem;        /* 16px */
-  --line-height-label: 0.75rem;       /* 12px */
+  --leading-heading: 1.875rem;    /* 30px */
+  --leading-title: 1.5rem;        /* 24px */
+  --leading-subtitle: 1.375rem;   /* 22px */
+  --leading-body: 1.25rem;        /* 20px */
+  --leading-body-small: 1.125rem; /* 18px */
+  --leading-caption: 1rem;        /* 16px */
+  --leading-label: 0.75rem;       /* 12px */
 }
