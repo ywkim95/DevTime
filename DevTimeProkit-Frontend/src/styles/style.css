@@ -2,6 +2,7 @@
 @import './fonts/fontface.css';
 
 /* design tokens */
+@import './tokens/border-radius.css';
 @import './tokens/icon.css';
 @import './tokens/color.css';
 @import './tokens/spacing.css';
@@ -9,10 +10,10 @@
 
 /* tailwindcss */
 @import "tailwindcss";
-@import './variable.css';
 
 /* global */
 @import './global.css' layer(base);
 
 /* reset */
 @import './reset.css' layer(base);
+
