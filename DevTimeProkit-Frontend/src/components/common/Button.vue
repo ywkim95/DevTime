@@ -1,5 +1,5 @@
 <template>
-  <button :class="defaultClass" v-bind="$attrs" class="">
+  <button :class="defaultClass" v-bind="$attrs">
     <slot>Button</slot>
   </button>
 </template>
@@ -13,6 +13,7 @@ type ButtonVariant = "primary" | "secondary" | "tertinary";
 type ButtonProps = {
   variant?: ButtonVariant;
 };
+// style
 const ButtonStaticStyle: string =
   "font-app-semibold text-subtitle leading-subtitle rounded-app-sm h-12 px-app-16 enabled:hover:overlay-hover enabled:active:overlay-active enabled:focus-visible:outline-[1.5px] enabled:focus-visible:outline-state-focus enabled:focus-visible:outline-offset-0";
 const ButtonColorStyle = {
