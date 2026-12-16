@@ -6,4 +6,15 @@ const router = createRouter({
   history: createWebHistory(),
 });
 
+// router.beforeEach((to, from, next) => {
+//   const authStore = useAuthStore();
+
+//   if (to.meta.requiresAuth && !authStore.isLoggedIn) {
+//     return {
+//       name: "Login",
+//       query: { redirect: to.fullPath },
+//     };
+//   }
+// });
+
 export default router;
