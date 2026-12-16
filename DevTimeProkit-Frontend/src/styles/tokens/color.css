@@ -9,6 +9,8 @@
   --color-primary-sub-10: color-mix(in srgb, #78B0FF 10%, transparent);
   --color-primary-sub-30: color-mix(in srgb, #78B0FF 30%, transparent);
 
+  --color-secondary: #023E99;
+
   /* Secondary */
   --color-indigo: #023E99;
   --color-informative: #2563EB;
