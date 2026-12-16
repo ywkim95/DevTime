@@ -1,10 +1,9 @@
 <template>
-  <div>AuthLayout</div>
+  <NavigationBar />
   <RouterView />
 </template>
 
 <script setup lang="ts">
 import { RouterView } from "vue-router";
+import NavigationBar from "@/components/common/NavigationBar";
 </script>
-
-<style scoped></style>
