@@ -1,6 +1,6 @@
 <template>
   <button :class="defaultClass" v-bind="$attrs">
-    <slot>Button</slot>
+    <slot />
   </button>
 </template>
 
