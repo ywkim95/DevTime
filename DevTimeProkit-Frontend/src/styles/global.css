@@ -11,3 +11,12 @@ body {
   outline: 2px solid var(--color-state-focus);
   outline-offset: var(--spacing-app-2);
 }
+/* html 스크롤바 설정 */
+html {
+  scrollbar-gutter: stable;
+}
+
+/* dialog가 존재하는 경우 스크롤 방지 */
+html:has(dialog:modal) {
+  overflow: hidden;
+}
