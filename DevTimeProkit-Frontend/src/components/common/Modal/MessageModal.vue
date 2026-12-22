@@ -30,7 +30,7 @@
       <Button
         v-if="showCancel"
         type="button"
-        variant="secondary"
+        variant="tertinary"
         @click="handleCancel"
       >
         <slot name="cancel">취소</slot>
