@@ -25,7 +25,7 @@
         {{ label }}
       </option>
     </select>
-    <Icon :path="mdiChevronDown" :class="iconClass" />
+    <BaseIcon :path="mdiChevronDown" :class="iconClass" />
   </div>
 </template>
 
@@ -34,7 +34,7 @@ import { computed, useId } from "vue";
 import { mdiChevronDown } from "@mdi/js";
 
 import type { DropdownItem } from "@/types/dropdown";
-import Icon from "@/components/common/Icon";
+import BaseIcon from "@/components/common/BaseIcon.vue";
 
 type DropdownProps = {
   id?: string;

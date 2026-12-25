@@ -27,24 +27,24 @@
     </div>
     <!-- buttons -->
     <div class="flex justify-end gap-4 w-full">
-      <Button
+      <BaseButton
         v-if="showCancel"
         type="button"
         variant="tertinary"
         @click="handleCancel"
       >
         <slot name="cancel">취소</slot>
-      </Button>
-      <Button type="button" @click="handleConfirm">
+      </BaseButton>
+      <BaseButton type="button" @click="handleConfirm">
         <slot name="confirm">확인</slot>
-      </Button>
+      </BaseButton>
     </div>
   </BaseModal>
 </template>
 
 <script setup lang="ts">
-import Button from "@/components/common/Button";
-import BaseModal from "./index.vue";
+import BaseButton from "@/components/common/BaseButton.vue";
+import BaseModal from "./BaseModal.vue";
 import { onBeforeUnmount, ref, useId } from "vue";
 
 type MessageModalProps = {
