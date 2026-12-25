@@ -12,9 +12,13 @@
 <script setup lang="ts">
 const sizes = {
   16: "size-icon-16",
+  20: "size-icon-20",
   24: "size-icon-24",
+  28: "size-icon-28",
   32: "size-icon-32",
+  36: "size-icon-36",
   40: "size-icon-40",
+  44: "size-icon-44",
   48: "size-icon-48",
 };
 type IconProps = {
