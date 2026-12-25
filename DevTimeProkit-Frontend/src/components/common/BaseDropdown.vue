@@ -103,24 +103,31 @@ const iconClass = [defaultIconClass, peerIconClass];
 @reference "@/styles/style.css";
 @reference "tailwindcss";
 
-select,
-select::picker(select) {
-  appearance: base-select;
+/* 기본 스타일 및 폴백 */
+select {
+  appearance: none;
 }
 
-select::picker(select) {
-  @apply mt-2 max-h-85 px-3 py-2 rounded-app-sm border border-app-gray-300 overflow-y-auto min-w-[anchor-size(width)] w-max max-w-[calc(100vw-2rem)] bg-app-white;
-}
+@supports (appearance: base-select) and selector(::picker(select)) {
+  select,
+  select::picker(select) {
+    appearance: base-select;
+  }
 
-select::picker-icon {
-  @apply hidden;
-}
+  select::picker(select) {
+    @apply mt-2 max-h-85 px-3 py-2 rounded-app-sm border border-app-gray-300 overflow-y-auto min-w-[anchor-size(width)] w-max max-w-[calc(100vw-2rem)] bg-app-white;
+  }
 
-option:not(:last-child) {
-  @apply border-b border-app-gray-300;
-}
+  select::picker-icon {
+    @apply hidden;
+  }
 
-option::checkmark {
-  @apply hidden;
+  option:not(:last-child) {
+    @apply border-b border-app-gray-300;
+  }
+
+  option::checkmark {
+    @apply hidden;
+  }
 }
 </style>
